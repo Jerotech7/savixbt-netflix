@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Netflix Free Trial · @savixbt</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: #000;
+        color: #f5f5f5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #141414;
+        border: 1px solid #2a2a2a;
+        border-radius: 18px;
+        padding: 38px 28px 30px;
+        text-align: center;
+      }
+      .popcorn { font-size: 52px; line-height: 1; margin-bottom: 18px; }
+      h1 { font-size: 28px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+      .sub { color: #a3a3a3; font-size: 14px; margin: 0 0 34px; }
+      .step { display: none; }
+      .step.active { display: block; animation: fade .25s ease; }
+      @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .step.active { animation: none; } }
+      .step-title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+      .step-copy { color: #d4d4d4; font-size: 14.5px; line-height: 1.55; margin: 0 0 22px; }
+      input[type="url"] {
+        width: 100%;
+        min-height: 48px;
+        background: #000;
+        border: 1px solid #333;
+        border-radius: 8px;
+        color: #f5f5f5;
+        font-size: 15px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        outline: none;
+      }
+      input[type="url"]::placeholder { color: #737373; }
+      input[type="url"]:focus { border-color: #e50914; }
+      input[type="url"].invalid { border-color: #e50914; }
+      .error { display: none; color: #ff6b72; font-size: 13.5px; margin: -6px 0 16px; }
+      .error.show { display: block; }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 50px;
+        border-radius: 8px;
+        font-size: 15.5px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        font-family: inherit;
+        transition: background .15s ease, border-color .15s ease;
+      }
+      .btn-red { background: #e50914; color: #fff; }
+      .btn-red:hover, .btn-red:active { background: #f6121d; }
+      .btn-dark {
+        background: #1f1f1f;
+        border-color: #383838;
+        color: #f5f5f5;
+        margin-bottom: 12px;
+      }
+      .btn-dark:hover, .btn-dark:active { background: #2a2a2a; border-color: #4a4a4a; }
+      .unlocked-title { font-size: 24px; font-weight: 700; margin: 0 0 12px; }
+      .unlocked-title .tick { color: #e50914; }
+      .checklist {
+        background: #0d0d0d;
+        border: 1px solid #2a2a2a;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-top: 22px;
+        text-align: left;
+        list-style: none;
+      }
+      .checklist li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14.5px;
+        color: #e5e5e5;
+        padding: 5px 0;
+      }
+      .checklist .tick { color: #e50914; font-weight: 700; }
+      .footer { color: #737373; font-size: 12.5px; line-height: 1.5; margin: 28px 0 0; }
+      @media (max-width: 420px) {
+        .card { padding: 32px 20px 26px; }
+        h1 { font-size: 25px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="popcorn" aria-hidden="true">🍿</div>
+      <h1>Netflix Free Trial</h1>
+      <p class="sub">Check free trial · @savixbt</p>
+
+      <!-- Step 1 -->
+      <section class="step active" id="step-1">
+        <h2 class="step-title">Step 1 of 6 · Paste a post link</h2>
+        <p class="step-copy">Paste the link to the @savixbt post that sent you here.</p>
+        <input type="url" id="post-link" placeholder="Paste post link here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Paste post link here" />
+        <p class="error" id="link-error" role="alert">Please paste a valid post link from @savixbt</p>
+        <button class="btn btn-red" id="continue-1" type="button">Continue →</button>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step" id="step-2">
+        <h2 class="step-title">Step 2 of 6 · Like &amp; repost</h2>
+        <p class="step-copy">Like and repost the post on X, then come back here and continue.</p>
+        <a class="btn btn-dark" id="like-btn" href="https://x.com/savixbt" target="_blank" rel="noopener">♥ Like &amp; repost on X ↗</a>
+        <button class="btn btn-red" type="button" data-next="3">Continue →</button>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step" id="step-3">
+        <h2 class="step-title">Step 3 of 6 · Follow @savixbt</h2>
+        <p class="step-copy">Follow @savixbt on X, then come back here and continue.</p>
+        <a class="btn btn-dark" href="https://x.com/savixbt" target="_blank" rel="noopener">Follow @savixbt ↗</a>
+        <button class="btn btn-red" type="button" data-next="4">Continue →</button>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step" id="step-4">
+        <h2 class="step-title">Step 4 of 6 · Follow @Xerxes_sama</h2>
+        <p class="step-copy">Follow @Xerxes_sama on X, then come back here and continue.</p>
+        <a class="btn btn-dark" href="https://x.com/Xerxes_sama" target="_blank" rel="noopener">Follow @Xerxes_sama ↗</a>
+        <button class="btn btn-red" type="button" data-next="5">Continue →</button>
+      </section>
+
+      <!-- Step 5 -->
+      <section class="step" id="step-5">
+        <h2 class="step-title">Step 5 of 6 · Open Nevo AI</h2>
+        <p class="step-copy">Open Nevo AI — uncensored AI image &amp; video generator with no limits — then come back here to unlock.</p>
+        <a class="btn btn-dark" href="https://getnevo.ai/?utm_source=x&amp;utm_medium=influencer&amp;utm_campaign=savixbt&amp;utm_content=savixbt_post1" target="_blank" rel="noopener">Open Nevo AI ↗</a>
+        <button class="btn btn-red" type="button" data-next="6">Continue →</button>
+      </section>
+
+      <!-- Final -->
+      <section class="step" id="step-6">
+        <h2 class="unlocked-title"><span class="tick">✓</span> Unlocked</h2>
+        <p class="step-copy">Your link to Netflix free trial check is ready.</p>
+        <a class="btn btn-red" href="https://www.netflix.com/" target="_blank" rel="noopener">Check Netflix Free Trial →</a>
+        <ul class="checklist">
+          <li><span class="tick">✓</span> Movies &amp; TV shows</li>
+          <li><span class="tick">✓</span> Download offline</li>
+          <li><span class="tick">✓</span> Multiple devices</li>
+          <li><span class="tick">✓</span> Shared by @savixbt</li>
+        </ul>
+      </section>
+
+      <p class="footer">Not affiliated with Netflix. Free trial availability varies by country.</p>
+    </main>
+
+    <script>
+      (function () {
+        var input = document.getElementById('post-link');
+        var error = document.getElementById('link-error');
+        var likeBtn = document.getElementById('like-btn');
+        var POST_RE = /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/savixbt\/status\/(\d+)(?:[/?#].*)?$/i;
+
+        function showStep(n) {
+          var steps = document.querySelectorAll('.step');
+          for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+          document.getElementById('step-' + n).classList.add('active');
+          window.scrollTo(0, 0);
+        }
+
+        function submitLink() {
+          var match = POST_RE.exec(input.value.trim());
+          if (!match) {
+            error.classList.add('show');
+            input.classList.add('invalid');
+            input.focus();
+            return;
+          }
+          error.classList.remove('show');
+          input.classList.remove('invalid');
+          likeBtn.href = 'https://x.com/intent/like?tweet_id=' + match[1];
+          showStep(2);
+        }
+
+        document.getElementById('continue-1').addEventListener('click', submitLink);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') submitLink();
+        });
+        input.addEventListener('input', function () {
+          error.classList.remove('show');
+          input.classList.remove('invalid');
+        });
+
+        var nextBtns = document.querySelectorAll('[data-next]');
+        for (var i = 0; i < nextBtns.length; i++) {
+          nextBtns[i].addEventListener('click', function () {
+            showStep(this.getAttribute('data-next'));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
